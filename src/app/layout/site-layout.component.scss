@@ -1,0 +1,169 @@
+.site {
+	--header-h: 72px;
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+	box-sizing: border-box;
+}
+
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	height: var(--header-h);
+}
+
+.nav-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	color: var(--text-strong);
+	font-weight: 800;
+	font-size: 1.25rem;
+	letter-spacing: -0.01em;
+	text-decoration: none;
+}
+
+.brand-mark {
+	--logo-h: 34px;
+}
+
+nav {
+	display: flex;
+	align-items: center;
+	gap: 1.1rem;
+	font-size: 0.95rem;
+}
+
+.nav-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--text-muted);
+	text-decoration: none;
+
+	&:hover {
+		color: var(--text-strong);
+	}
+}
+
+.theme-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--bg-border);
+	border-radius: 8px;
+	background: var(--bg-elevated);
+	color: var(--text-muted);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--text-strong);
+	}
+}
+
+.account-btn {
+	max-width: 12rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid var(--bg-border);
+	border-radius: 8px;
+	background: var(--bg-elevated);
+	color: var(--text-strong);
+	font-weight: 600;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.content {
+	flex: 1;
+}
+
+.site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem 0.6rem;
+	padding: 2rem 0 2.5rem;
+	border-top: 1px solid var(--bg-border);
+	color: var(--text-muted);
+	font-size: 0.82rem;
+
+	a {
+		color: var(--text-muted);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--text-strong);
+			text-decoration: underline;
+		}
+	}
+}
+
+@media (max-width: 640px) {
+	.site {
+		padding: 0 1rem;
+	}
+
+	.nav-link {
+		font-size: 0;
+		gap: 0;
+	}
+
+	nav {
+		gap: 0.6rem;
+	}
+
+	.account-btn {
+		max-width: 7.5rem;
+		padding: 0.4rem 0.7rem;
+		font-size: 0.85rem;
+	}
+
+	.wide-only {
+		display: none;
+	}
+
+	.brand {
+		gap: 0.45rem;
+		font-size: 1.1rem;
+	}
+
+	.brand-mark {
+		--logo-h: 28px;
+	}
+
+	.theme-btn {
+		width: 34px;
+		height: 34px;
+	}
+
+	.site-footer {
+		padding: 1.5rem 0 2rem;
+	}
+}
+
+.site-footer a:has(.footer-link-icon) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+}
+
+.footer-link-icon {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}

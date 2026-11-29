@@ -1,0 +1,88 @@
+<ng-template #spans let-spans>
+	@for (span of spans; track $index) {
+		@if (span.href) {
+			<a [href]="span.href" target="_blank" rel="noopener" [class.strong]="span.strong">{{ span.text }}</a>
+		} @else if (span.code) {
+			<code>{{ span.text }}</code>
+		} @else if (span.strong) {
+			<strong>{{ span.text }}</strong>
+		} @else {
+			<span>{{ span.text }}</span>
+		}
+	}
+</ng-template>
+
+<div class="legal-page">
+	<h1 class="legal-title">Third-party material</h1>
+	<p class="legal-updated">The licences of the code, artwork, sounds, data and engines that ship with each Premoved app.</p>
+
+	<div class="source-tabs" role="tablist" aria-label="App">
+		@for (item of sources; track item.id) {
+			<button
+				type="button"
+				role="tab"
+				class="source-tab"
+				[class.active]="item === source()"
+				[attr.aria-selected]="item === source()"
+				(click)="show(item)"
+			>
+				{{ item.label }}
+			</button>
+		}
+	</div>
+
+	@if (notices(); as blocks) {
+		@for (block of blocks; track $index) {
+			@switch (block.kind) {
+				@case ('heading') {
+					@if (block.level === 1) {
+						<h2><ng-container *ngTemplateOutlet="spans; context: { $implicit: block.spans }" /></h2>
+					} @else {
+						<h3><ng-container *ngTemplateOutlet="spans; context: { $implicit: block.spans }" /></h3>
+					}
+				}
+				@case ('paragraph') {
+					<p><ng-container *ngTemplateOutlet="spans; context: { $implicit: block.spans }" /></p>
+				}
+				@case ('list') {
+					<ul>
+						@for (item of block.items; track $index) {
+							<li><ng-container *ngTemplateOutlet="spans; context: { $implicit: item }" /></li>
+						}
+					</ul>
+				}
+				@case ('table') {
+					<div class="notice-table">
+						<table>
+							@if (block.head.length > 0) {
+								<thead>
+									<tr>
+										@for (cell of block.head; track $index) {
+											<th><ng-container *ngTemplateOutlet="spans; context: { $implicit: cell }" /></th>
+										}
+									</tr>
+								</thead>
+							}
+							<tbody>
+								@for (row of block.rows; track $index) {
+									<tr>
+										@for (cell of row; track $index) {
+											<td><ng-container *ngTemplateOutlet="spans; context: { $implicit: cell }" /></td>
+										}
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				}
+			}
+		}
+	} @else if (failed()) {
+		<p>
+			These notices could not be loaded. The same text is in THIRD-PARTY.md, in the source at
+			<a [href]="source().repo" target="_blank" rel="noopener">{{ source().repo.replace('https://', '') }}</a>.
+		</p>
+	} @else {
+		<p class="legal-updated">Loading…</p>
+	}
+</div>

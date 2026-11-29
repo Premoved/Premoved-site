@@ -1,0 +1,15 @@
+# The pages meant to be found are the home page and the legal texts. The account and sign-in pages
+# render an empty shell to a crawler, so there is no point in reading them.
+
+User-agent: *
+Allow: /
+
+Disallow: /account
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+
+Sitemap: https://premoved.com/sitemap.xml
