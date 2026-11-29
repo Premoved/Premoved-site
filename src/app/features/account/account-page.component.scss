@@ -481,6 +481,17 @@
 	}
 }
 
+/* "Back to …" in the colour of the app it goes back to (each app's own button colour). */
+.back-btn.back-tactics {
+	border-color: #a05000;
+	background: #a05000;
+}
+
+.back-btn.back-drill {
+	border-color: #1f7a5a;
+	background: #1f7a5a;
+}
+
 .back-row .primary-btn {
 	cursor: pointer;
 	white-space: nowrap;

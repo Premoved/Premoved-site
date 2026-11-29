@@ -2,7 +2,9 @@
 	@if (back.label(); as product) {
 		<div class="back-row">
 			<span>You came from {{ product }}.</span>
-			<button type="button" class="primary-btn" (click)="goBack()">Back to {{ product }}</button>
+			<button type="button" [class]="'primary-btn back-btn back-' + back.product()" (click)="goBack()">
+				Back to {{ product }}
+			</button>
 		</div>
 	}
 
@@ -141,7 +143,7 @@
 	@if (auth.currentUser(); as user) {
 		<section class="section" id="apps">
 			<h2 class="section-title">Premoved apps</h2>
-			<p class="empty">This account signs you in on every Premoved app.</p>
+			<p class="empty">You can use this account across all Premoved apps.</p>
 			<ul class="apps">
 				<li><a href="https://prep.premoved.com">PremovedPrep</a></li>
 				<li><a href="https://tactics.premoved.com">PremovedTactics</a></li>
