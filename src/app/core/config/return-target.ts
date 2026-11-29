@@ -36,15 +36,22 @@ export class ReturnTarget {
 		return stored !== null && allowed(stored) ? stored : null;
 	}
 
-	/** The product's name, for "Back to PremovedTactics". */
-	label(): string | null {
+	/** Which app sent the user here: 'prep', 'tactics', 'drill', or 'site' for premoved.com itself. */
+	product(): 'prep' | 'tactics' | 'drill' | 'site' | null {
 		const url = this.url();
 		if (url === null) return null;
 		const host = new URL(url).hostname;
-		if (host.startsWith('tactics.')) return 'PremovedTactics';
-		if (host.startsWith('prep.')) return 'PremovedPrep';
-		if (host.startsWith('drill.')) return 'PremovedDrill';
-		return 'Premoved';
+		if (host.startsWith('tactics.')) return 'tactics';
+		if (host.startsWith('prep.')) return 'prep';
+		if (host.startsWith('drill.')) return 'drill';
+		return 'site';
+	}
+
+	/** The product's name, for "Back to PremovedTactics". */
+	label(): string | null {
+		const names = { prep: 'PremovedPrep', tactics: 'PremovedTactics', drill: 'PremovedDrill', site: 'Premoved' };
+		const product = this.product();
+		return product === null ? null : names[product];
 	}
 
 	/** Leaves for the product page, if there is one; returns false when there is none. */
