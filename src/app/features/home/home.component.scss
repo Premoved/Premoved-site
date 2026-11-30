@@ -66,28 +66,6 @@
 	}
 }
 
-.hint {
-	position: relative;
-	z-index: 1;
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	font-size: 0.82rem;
-	color: var(--text-muted);
-
-	button {
-		min-width: 44px;
-		min-height: 36px;
-		cursor: pointer;
-		border: 1px solid var(--bg-border);
-		border-radius: 8px;
-		background: var(--bg-elevated);
-		color: var(--text-main);
-		font: inherit;
-		cursor: pointer;
-	}
-}
-
 h1 {
 	margin: 0 0 1.5rem;
 	font-size: clamp(2rem, min(3.3vw, 7dvh), 3.1rem);
@@ -442,11 +420,6 @@ h2 {
 		position: absolute;
 		top: 0.7rem;
 		right: 0.8rem;
-	}
-
-	.hint {
-		gap: 0.5rem;
-		font-size: 0.78rem;
 	}
 
 	.cols,
