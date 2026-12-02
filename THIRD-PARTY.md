@@ -55,7 +55,3 @@ covered by this project's licence**; each set carries its own, recorded in lila'
 
 [Boxicons](https://boxicons.com) v3.0.8, free tier: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
 Each inlined glyph carries a `Boxicons v3.0.8` comment beside it.
-
-## Data
-
-None. The site stores no game or puzzle data; the account pages talk to the Premoved backend (api.premoved.com) at run time.
