@@ -13,6 +13,12 @@ interface Source {
 
 const SOURCES: readonly Source[] = [
 	{
+		id: 'site',
+		label: 'premoved.com',
+		url: '/licenses/THIRD-PARTY.md',
+		repo: 'https://github.com/Premoved/Premoved-site',
+	},
+	{
 		id: 'prep',
 		label: 'PremovedPrep',
 		url: 'https://prep.premoved.com/licenses/THIRD-PARTY.md',
@@ -23,12 +29,6 @@ const SOURCES: readonly Source[] = [
 		label: 'PremovedTactics',
 		url: 'https://tactics.premoved.com/licenses/THIRD-PARTY.md',
 		repo: 'https://github.com/Premoved/PremovedTactics',
-	},
-	{
-		id: 'site',
-		label: 'premoved.com',
-		url: '/licenses/THIRD-PARTY.md',
-		repo: 'https://github.com/Premoved/Premoved-site',
 	},
 ];
 
