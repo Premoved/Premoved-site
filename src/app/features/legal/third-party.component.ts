@@ -30,6 +30,12 @@ const SOURCES: readonly Source[] = [
 		url: 'https://tactics.premoved.com/licenses/THIRD-PARTY.md',
 		repo: 'https://github.com/Premoved/PremovedTactics',
 	},
+	{
+		id: 'drill',
+		label: 'PremovedDrill',
+		url: 'https://drill.premoved.com/licenses/THIRD-PARTY.md',
+		repo: 'https://github.com/Premoved/PremovedDrill',
+	},
 ];
 
 /**
