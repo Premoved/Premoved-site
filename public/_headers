@@ -7,7 +7,7 @@
   X-Frame-Options: DENY
   # style-src 'unsafe-inline': Angular component styles and [style] bindings.
   # connect-src: the shared API, and each app's licenses/THIRD-PARTY.md for the Third-party page.
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.premoved.com https://prep.premoved.com https://tactics.premoved.com; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.premoved.com https://prep.premoved.com https://tactics.premoved.com https://drill.premoved.com; manifest-src 'self'
 
 # Hashed by the build
 /*.js
