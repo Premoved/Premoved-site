@@ -3,9 +3,16 @@ import { inject } from '@angular/core';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { SKIP_SESSION_RETRY, readAccessToken } from '../auth/access-token';
 import { SessionService } from '../auth/session.service';
+import { environment } from '../../../environments/environment';
 
 // Runs inside errorInterceptor, so a 401 it recovers by refreshing never becomes an ApiError.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+	// The token goes only to the API. Anything else (the apps' notices on the Third-party page) is sent
+	// without it: an Authorization header would also make the browser ask the other site first (CORS
+	// preflight), which a static site does not answer, so the request would fail for anyone logged in.
+	if (!req.url.startsWith(`${environment.apiBaseUrl}/`)) {
+		return next(req);
+	}
 	const session = inject(SessionService);
 
 	return next(withToken(req, readAccessToken())).pipe(
