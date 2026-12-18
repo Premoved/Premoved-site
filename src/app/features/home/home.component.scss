@@ -535,14 +535,8 @@ h2 {
 	}
 }
 
-// The arrows need room beside the text: only on wide screens.
-@media (max-width: 1100px) {
-	.banner-arrows {
-		display: none;
-	}
-}
-
-@media (max-width: 640px) {
+// Knights, text and arrows one under the other where the row would squeeze the title.
+@media (max-width: 860px) {
 	.banner {
 		flex-direction: column;
 		text-align: center;
@@ -550,5 +544,11 @@ h2 {
 
 	.banner-apps {
 		justify-content: center;
+	}
+
+	// Under the text, a little smaller.
+	.banner-arrows {
+		width: 7.5rem;
+		margin-left: 0;
 	}
 }
