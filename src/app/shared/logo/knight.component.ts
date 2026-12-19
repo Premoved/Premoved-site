@@ -6,10 +6,7 @@ export type Product = keyof typeof KNIGHT_MARKUP;
 
 let instances = 0;
 
-/**
- * One product's knight, inline so its colours follow the theme: the pieces take --knight-<product> and the
- * cutouts --logo-cutout (white on light themes, the colour of what is behind on dark ones).
- */
+/** Inline, so its colours follow the theme (--knight-<product>, --logo-cutout). */
 @Component({
 	selector: 'app-knight',
 	template: `<svg xmlns="http://www.w3.org/2000/svg" [attr.viewBox]="viewBox" aria-hidden="true" [innerHTML]="markup()"></svg>`,
@@ -31,7 +28,7 @@ export class KnightComponent {
 	readonly product = input.required<Product>();
 	readonly viewBox = KNIGHT_VIEWBOX;
 	private readonly sanitizer = inject(DomSanitizer);
-	// Masks and clip paths are referenced by id: each copy on the page gets its own.
+	// Ids are referenced by masks and clip paths: each copy on the page gets its own.
 	private readonly suffix = `k${++instances}`;
 
 	readonly markup = computed<SafeHtml>(() => {

@@ -6,7 +6,6 @@ import { Block, parseNotices } from './markdown-notices';
 interface Source {
 	readonly id: string;
 	readonly label: string;
-	/** The THIRD-PARTY.md each app's build publishes beside itself. */
 	readonly url: string;
 	readonly repo: string;
 }
@@ -38,10 +37,7 @@ const SOURCES: readonly Source[] = [
 	},
 ];
 
-/**
- * The third-party material of every Premoved app, one tab each: each app's licenses/THIRD-PARTY.md, read
- * from the app itself (its build publishes it), drawn as a page rather than raw Markdown.
- */
+/** One tab per app, each read from that app's published licenses/THIRD-PARTY.md. */
 @Component({
 	selector: 'app-third-party',
 	standalone: true,

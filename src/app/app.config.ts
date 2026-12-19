@@ -19,7 +19,7 @@ export const appConfig: ApplicationConfig = {
 			withComponentInputBinding(),
 			withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
 		),
-		// errorInterceptor must be outer: otherwise authInterceptor's refreshed 401 never reaches it as an ApiError.
+		// errorInterceptor outermost: otherwise a refreshed 401 never reaches it as an ApiError.
 		provideHttpClient(withInterceptors([errorInterceptor, authInterceptor])),
 		provideAppInitializer(() => {
 			inject(ReturnTarget).init();

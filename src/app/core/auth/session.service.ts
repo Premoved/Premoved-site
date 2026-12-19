@@ -28,7 +28,7 @@ export class SessionService {
 	private ahead: ReturnType<typeof setTimeout> | null = null;
 
 	constructor() {
-		// Cross-tab sync: only a "something changed" flag crosses via storage, never the token itself.
+		// Other tabs get only a "changed" flag through storage, never the token.
 		window.addEventListener('storage', (event) => {
 			if (event.key !== SIGNAL_KEY) {
 				return;
@@ -88,7 +88,7 @@ export class SessionService {
 						return response.token;
 					}),
 					catchError((error: unknown) => {
-						// 401 means refused (no session); any other error is treated as transient and retried.
+						// 401: no session; any other error is transient and retried.
 						if (error instanceof HttpErrorResponse && error.status === 401) {
 							this.forget();
 						} else {
@@ -127,7 +127,7 @@ export class SessionService {
 
 		clearAccessToken();
 
-		// Key must be gone before the logout network call even starts, and regardless of its outcome.
+		// Key gone before the logout request starts, whatever its outcome.
 		void this.vault.lock();
 		this._currentUser.set(null);
 		this.cancelRenewal();
@@ -163,7 +163,7 @@ const RETRY_MS = 60_000;
 
 function announce(what: 'in' | 'out'): void {
 	try {
-		// Timestamp makes the value change every call; an unchanged value fires no storage event.
+		// A timestamp: an unchanged value fires no storage event.
 		localStorage.setItem(SIGNAL_KEY, `${what}:${Date.now()}`);
 	} catch {
 		// Storage unavailable: other tabs are not notified.

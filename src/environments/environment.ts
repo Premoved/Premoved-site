@@ -1,6 +1,6 @@
 export const environment = {
 	production: false,
-	// Uses the page's hostname, not localhost, so the dev server is reachable over LAN from mobile.
+	// The page's hostname, not localhost, so the dev server is reachable over LAN from mobile.
 	apiBaseUrl: `${location.protocol}//${location.hostname}:8080/api`,
 	contactEmail: 'contact@premoved.com',
 	supportUrl: 'https://buymeacoffee.com/premoved',

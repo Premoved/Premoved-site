@@ -1,10 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { KnightComponent } from './knight.component';
 
-/**
- * The Premoved logo: the three product knights in a row, apart, PremovedPrep's first. Its height is --logo-h;
- * colours follow the theme (see KnightComponent).
- */
+/** The three product knights in a row; height is --logo-h. */
 @Component({
 	selector: 'app-logo',
 	imports: [KnightComponent],

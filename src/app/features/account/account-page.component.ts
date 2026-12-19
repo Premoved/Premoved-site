@@ -23,10 +23,7 @@ const UNITS: readonly (readonly [Intl.RelativeTimeFormatUnit, number])[] = [
 	['month', 12],
 ];
 
-/**
- * premoved.com/account: the one account of every Premoved app. Username, email, password, recovery code,
- * active sessions and deletion, as PremovedPrep's Settings had them; each product links here.
- */
+/** The one account of every Premoved app, as PremovedPrep's Settings had it. */
 @Component({
 	selector: 'app-account-page',
 	standalone: true,
@@ -42,7 +39,6 @@ export class AccountPageComponent {
 	private readonly router = inject(Router);
 	private readonly notify = inject(NotificationService);
 
-	// The date only; the recovery code itself is never held here, since nothing stores it.
 	private readonly vaultUpdatedAt = signal<string | null>(null);
 
 	readonly recoveryCodeCreated = computed(() => {
@@ -321,7 +317,6 @@ export class AccountPageComponent {
 		if (!this.auth.isLoggedIn()) return;
 		this.auth.vaultSummary().subscribe({
 			next: (vault) => this.vaultUpdatedAt.set(vault.updatedAt ?? vault.createdAt),
-			// A nicety; failing to show the date isn't worth surfacing as an error.
 			error: () => this.vaultUpdatedAt.set(null),
 		});
 	}

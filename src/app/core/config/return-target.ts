@@ -3,12 +3,7 @@ import { environment } from '../../../environments/environment';
 
 const KEY = 'premoved.return';
 
-/**
- * Where to send the user back to: a product page (tactics.premoved.com/…, prep.premoved.com/…) passed as
- * `?return=` to /login, /register, /logout or /account. Kept for the browser tab, so it survives the hops
- * through Create an account, the email confirmation and Forgotten password. Anything that is not a
- * premoved.com address is ignored.
- */
+/** A product page passed as `?return=`, kept across the auth flow's own navigations. */
 @Injectable({ providedIn: 'root' })
 export class ReturnTarget {
 	init(): void {
@@ -25,7 +20,6 @@ export class ReturnTarget {
 
 	private fallback: string | null = null;
 
-	/** The product page to go back to, or null. */
 	url(): string | null {
 		let stored: string | null = this.fallback;
 		try {
@@ -36,7 +30,6 @@ export class ReturnTarget {
 		return stored !== null && allowed(stored) ? stored : null;
 	}
 
-	/** Which app sent the user here: 'prep', 'tactics', 'drill', or 'site' for premoved.com itself. */
 	product(): 'prep' | 'tactics' | 'drill' | 'site' | null {
 		const url = this.url();
 		if (url === null) return null;
@@ -47,14 +40,12 @@ export class ReturnTarget {
 		return 'site';
 	}
 
-	/** The product's name, for "Back to PremovedTactics". */
 	label(): string | null {
 		const names = { prep: 'PremovedPrep', tactics: 'PremovedTactics', drill: 'PremovedDrill', site: 'Premoved' };
 		const product = this.product();
 		return product === null ? null : names[product];
 	}
 
-	/** Leaves for the product page, if there is one; returns false when there is none. */
 	go(): boolean {
 		const url = this.url();
 		if (url === null) return false;

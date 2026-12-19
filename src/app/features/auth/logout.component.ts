@@ -5,7 +5,7 @@ import { SessionService } from '../../core/auth/session.service';
 import { PreferencesStore } from '../../core/services/preferences.store';
 import { ReturnTarget } from '../../core/config/return-target';
 
-/** premoved.com/logout?return=…: signs out of every Premoved app in this browser, then goes back. */
+/** Signs out of every Premoved app in this browser, then goes back. */
 @Component({
 	selector: 'app-logout',
 	standalone: true,

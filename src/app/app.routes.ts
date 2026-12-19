@@ -4,7 +4,7 @@ import { SiteLayoutComponent } from './layout/site-layout.component';
 import { HomeComponent } from './features/home/home.component';
 import { ReturnTarget } from './core/config/return-target';
 
-/** "Continue without an account" on the sign-in pages: back to the app that sent the user, else home. */
+/** "Continue without an account": back to the app that sent the user, else home. */
 const continueWithout: CanActivateFn = () => {
 	if (inject(ReturnTarget).go()) return false;
 	return inject(Router).parseUrl('/');

@@ -1,6 +1,6 @@
 export const environment = {
 	production: true,
-	// Same site as every product (*.premoved.com), so the refresh cookie is first-party for all of them.
+	// Same site as every product (*.premoved.com), so the refresh cookie is first-party.
 	apiBaseUrl: 'https://api.premoved.com/api',
 	contactEmail: 'contact@premoved.com',
 	supportUrl: 'https://buymeacoffee.com/premoved',

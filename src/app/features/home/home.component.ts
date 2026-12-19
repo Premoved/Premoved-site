@@ -39,9 +39,7 @@ const PRODUCTS: readonly Product[] = [
 	},
 ];
 
-// The logo: three knights on one ellipse seen from the front. In front facing right, behind on the right
-// facing right, behind on the left facing left. A knight that has to face the other way lifts off in a small
-// jump (the knight's move) and turns in the air: it narrows and swaps sides at its narrowest.
+// Three knights on one ellipse seen from the front; one that passes behind turns around.
 const ELLIPSE = { rx: 148, rz: 127, cz: -87 };
 const PLACES = [
 	{ angle: 0, face: 1, light: 1 },
@@ -52,7 +50,6 @@ const DURATION = 1100;
 const STEPS = 24;
 const AUTO_MS = 6000;
 const HOP_PX = 70;
-// The knights are drawn for a stage this tall; the stage follows the window's height, and the knights with it.
 const STAGE_PX = 400;
 
 @Component({
@@ -85,7 +82,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 		this.knights = Array.from(stage.querySelectorAll<HTMLElement>('.c-knight'));
 		this.place(this.shown);
 		this.restartAuto();
-		// The hero fits the window: the logo shrinks with the stage.
 		this.resize = new ResizeObserver(() => {
 			const scale = Math.min(1.25, stage.clientHeight / STAGE_PX, stage.clientWidth / 420);
 			stage.style.setProperty('--stage-scale', scale.toFixed(3));
@@ -158,7 +154,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 		this.knights.forEach((element, i) => {
 			const from = PLACES[this.placeOf(i, before)];
 			const to = PLACES[this.placeOf(i, k)];
-			// Forward, every knight goes 120 degrees back round the ellipse; backward, the other way.
+			// Forward, each knight goes 120 degrees back round the ellipse; backward, the reverse.
 			const a0 = from.angle;
 			const a1 = forward ? a0 - 120 : a0 + 120;
 			const turns = from.face !== to.face;
