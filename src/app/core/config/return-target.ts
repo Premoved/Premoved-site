@@ -8,7 +8,7 @@ const KEY = 'premoved.return';
 export class ReturnTarget {
 	init(): void {
 		const asked = new URL(location.href).searchParams.get('return');
-		if (asked !== null && allowed(asked)) {
+		if (asked !== null && isAllowedReturn(asked)) {
 			try {
 				sessionStorage.setItem(KEY, asked);
 			} catch {
@@ -27,7 +27,7 @@ export class ReturnTarget {
 		} catch {
 			// Storage blocked.
 		}
-		return stored !== null && allowed(stored) ? stored : null;
+		return stored !== null && isAllowedReturn(stored) ? stored : null;
 	}
 
 	product(): 'prep' | 'tactics' | 'drill' | 'site' | null {
@@ -64,7 +64,7 @@ export class ReturnTarget {
 	}
 }
 
-function allowed(value: string): boolean {
+export function isAllowedReturn(value: string): boolean {
 	try {
 		const url = new URL(value);
 		if (url.protocol !== 'https:' && !(url.protocol === 'http:' && !environment.production)) return false;

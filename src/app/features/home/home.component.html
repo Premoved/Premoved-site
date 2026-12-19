@@ -34,7 +34,9 @@
 							class="product"
 							[class]="'product product-' + product.key"
 							[attr.aria-current]="i === active()"
+							tabindex="0"
 							(click)="choose(i)"
+							(keydown.enter)="choose(i)"
 						>
 							<app-knight class="product-knight" [product]="product.key" />
 							<span class="text">

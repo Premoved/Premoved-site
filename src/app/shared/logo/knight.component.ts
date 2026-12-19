@@ -9,7 +9,12 @@ let instances = 0;
 /** Inline, so its colours follow the theme (--knight-<product>, --logo-cutout). */
 @Component({
 	selector: 'app-knight',
-	template: `<svg xmlns="http://www.w3.org/2000/svg" [attr.viewBox]="viewBox" aria-hidden="true" [innerHTML]="markup()"></svg>`,
+	template: `<svg
+		xmlns="http://www.w3.org/2000/svg"
+		[attr.viewBox]="viewBox"
+		aria-hidden="true"
+		[innerHTML]="markup()"
+	></svg>`,
 	styles: `
 		:host {
 			display: inline-block;

@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Manual re-run.
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.workflow }}
   cancel-in-progress: true
 
 permissions:
@@ -26,14 +26,30 @@ jobs:
           node-version: '24'
           cache: npm
 
-      # Clean install from package-lock.json.
       - run: npm ci
 
-      # Fail fast.
+      - name: Formatting
+        run: npm run check:format
+
+      - name: Signal calls in templates
+        run: npm run check:signals
+
+      - name: Bindings
+        run: npm run check:bindings
+
       - name: Types (app)
         run: npx tsc -p tsconfig.app.json --noEmit
 
-      # Template type-check and budgets; piece and board assets are skipped in CI.
+      - name: Types (specs)
+        run: npx tsc -p tsconfig.spec.json --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test -- --watch=false
+
+      # Piece and board assets are skipped in CI.
       - name: Production build
         run: npm run build
         env:
@@ -43,3 +59,17 @@ jobs:
       - name: Audit runtime dependencies
         run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
+
+  # Cloudflare Pages builds main only when asked, so nothing ships before the checks pass.
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Cloudflare Pages deploy hook
+        run: |
+          test -n "$HOOK" || { echo "Secret CLOUDFLARE_DEPLOY_HOOK is not set."; exit 1; }
+          curl -fsS -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}

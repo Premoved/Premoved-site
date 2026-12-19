@@ -1,4 +1,12 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, signal, viewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	ChangeDetectionStrategy,
+	Component,
+	ElementRef,
+	OnDestroy,
+	signal,
+	viewChild,
+} from '@angular/core';
 import { KnightComponent } from '../../shared/logo/knight.component';
 import { RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
