@@ -1,6 +1,6 @@
 # Premoved — site
 
-Premoved is the home of the Premoved chess apps: PremovedPrep, PremovedTactics and, soon, PremovedDrill. This site holds the home page, the one account shared by every app (sign-in, registration, password, recovery code, sessions and deletion) and the common Terms, Privacy Policy and third-party notices.
+Premoved is the home of the Premoved chess apps: PremovedPrep, PremovedTactics and PremovedDrill. This site holds the home page, the one account shared by every app (sign-in, registration, password, recovery code, sessions and deletion) and the common Terms, Privacy Policy and third-party notices.
 
 Live at **[premoved.com](https://premoved.com)**.
 

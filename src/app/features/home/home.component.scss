@@ -101,7 +101,7 @@ h1 {
 	--c: var(--prep);
 	--cd: var(--prep-dark);
 	display: grid;
-	grid-template-columns: 44px 1fr auto;
+	grid-template-columns: 44px 1fr;
 	gap: 0.9rem;
 	align-items: center;
 	padding: 0.6rem 1rem;
@@ -158,12 +158,6 @@ h1 {
 	&[aria-current='true'] {
 		border-color: var(--c);
 		box-shadow: 0 0 0 1px var(--c) inset;
-
-		.badge {
-			border-color: var(--cd);
-			background: var(--cd);
-			color: var(--bg-elevated);
-		}
 	}
 }
 
@@ -181,16 +175,6 @@ h1 {
 
 .card-prep {
 	--cd: var(--prep-dark);
-}
-
-.badge {
-	padding: 0.2rem 0.6rem;
-	border: 1px solid var(--bg-border);
-	border-radius: 999px;
-	font-size: 0.75rem;
-	font-weight: 700;
-	color: var(--text-muted);
-	white-space: nowrap;
 }
 
 .band {
@@ -378,9 +362,7 @@ h2 {
 		height: 300px;
 	}
 
-	/* On a phone the badge sits in the card's corner, so the text keeps the width. */
 	.product {
-		position: relative;
 		grid-template-columns: 36px 1fr;
 		gap: 0.75rem;
 		padding: 0.75rem 0.9rem;
@@ -388,16 +370,6 @@ h2 {
 		.product-knight {
 			height: 42px;
 		}
-
-		.title-line {
-			padding-right: 3.5rem;
-		}
-	}
-
-	.badge {
-		position: absolute;
-		top: 0.7rem;
-		right: 0.8rem;
 	}
 
 	.cols,

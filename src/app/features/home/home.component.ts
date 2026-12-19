@@ -7,8 +7,7 @@ interface Product {
 	readonly key: 'prep' | 'tactics' | 'drill';
 	readonly name: string;
 	readonly host: string;
-	readonly url: string | null;
-	readonly badge: string;
+	readonly url: string;
 	readonly desc: string;
 	readonly more: string;
 }
@@ -19,7 +18,6 @@ const PRODUCTS: readonly Product[] = [
 		name: 'PremovedPrep',
 		host: 'prep.premoved.com',
 		url: 'https://prep.premoved.com',
-		badge: 'Live',
 		desc: 'Explore database games, study opponents and build repertoires.',
 		more: 'PremovedPrep is a free platform for chess analysis, exploring database games, studying opponents and building repertoires. An all in one tournament preparation tool for chess players.',
 	},
@@ -28,7 +26,6 @@ const PRODUCTS: readonly Product[] = [
 		name: 'PremovedTactics',
 		host: 'tactics.premoved.com',
 		url: 'https://tactics.premoved.com',
-		badge: 'New',
 		desc: 'Find the forced sequence and premove the entire solution.',
 		more: 'PremovedTactics is a free puzzle trainer for forced combinations. The solution for every puzzle is a line the opponent cannot escape, so all of it can be played in advance.',
 	},
@@ -36,10 +33,9 @@ const PRODUCTS: readonly Product[] = [
 		key: 'drill',
 		name: 'PremovedDrill',
 		host: 'drill.premoved.com',
-		url: null,
-		badge: 'Soon',
-		desc: 'Train your repertoire lines by repetition, until you know them by heart. Synced with PremovedPrep.',
-		more: 'PremovedDrill is a free repertoire trainer, synced with PremovedPrep, enabling you to learn and practice your lines through repetition.',
+		url: 'https://drill.premoved.com',
+		desc: 'Learn your PremovedPrep repertoire by simple repetition.',
+		more: 'PremovedDrill is a free chess trainer for your opening repertoire. It enables you to play through the lines of your repertoire and learn them by simple repetition.',
 	},
 ];
 

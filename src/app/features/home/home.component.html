@@ -26,7 +26,7 @@
 		</div>
 
 		<div>
-			<h1><span class="pre">Premoved</span><br />Chess, a move ahead.</h1>
+			<h1><span class="pre">Premoved Apps</span><br />Chess, a move ahead.</h1>
 			<ul class="products" id="products">
 				@for (product of products; track product.key; let i = $index) {
 					<li>
@@ -40,15 +40,10 @@
 							<span class="text">
 								<span class="title-line">
 									<span class="name">{{ product.name }}</span>
-									@if (product.url) {
-										<a class="host" [href]="product.url" (click)="$event.stopPropagation()">{{ product.host }}</a>
-									} @else {
-										<span class="host">{{ product.host }}</span>
-									}
+									<a class="host" [href]="product.url" (click)="$event.stopPropagation()">{{ product.host }}</a>
 								</span>
 								<span class="desc">{{ product.desc }}</span>
 							</span>
-							<span class="badge">{{ product.badge }}</span>
 						</div>
 					</li>
 				}
@@ -64,9 +59,7 @@
 					<span class="tag">{{ product.host }}</span>
 					<h3>{{ product.name }}</h3>
 					<p>{{ product.more }}</p>
-					@if (product.url) {
-						<a class="open" [href]="product.url">Open {{ product.name }}</a>
-					}
+					<a class="open" [href]="product.url">Open {{ product.name }}</a>
 				</div>
 			}
 		</div>
@@ -96,14 +89,14 @@
 		<a class="btn" [href]="supportUrl" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
 	</section>
 
-	<section class="banner" aria-label="Premoved: Chess, a move ahead. All you need and nothing more.">
+	<section class="banner" aria-label="Premoved Apps: Chess, a move ahead. All you need and nothing more.">
 		<div class="banner-knights" aria-hidden="true">
 			<app-knight product="prep" />
 			<app-knight product="tactics" />
 			<app-knight product="drill" />
 		</div>
 		<div class="banner-text">
-			<p class="banner-pre">Premoved</p>
+			<p class="banner-pre">Premoved Apps</p>
 			<p class="banner-title">Chess, a move ahead.</p>
 			<ul class="banner-apps">
 				<li class="dot-prep">Prep</li>

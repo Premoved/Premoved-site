@@ -15,7 +15,7 @@ export class TitleService {
 			let route = this.route;
 			while (route.firstChild) route = route.firstChild;
 			const name = route.snapshot.data['title'] as string | undefined;
-			this.title.setTitle(name ? `${name} · Premoved` : 'Premoved — Chess, a move ahead');
+			this.title.setTitle(name ? `${name} · Premoved` : 'Premoved Apps — Chess, a move ahead');
 		});
 	}
 }
